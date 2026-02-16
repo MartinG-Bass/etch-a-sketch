@@ -1,7 +1,15 @@
 #container{
     display: flex;
+    align-content: center;
+    align-items: center;
+    padding: 20px;
+    width: max-content;
+    height: max-content;
+    
 }
 
 #container div{
-    
+    /*display: flex;*/
+    align-content: center;
+    align-items: center;
 }
