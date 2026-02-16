@@ -1,3 +1,4 @@
+//Initialize the 16x16 grid
 const container = document.getElementById("container");
 
 for(let i=0; i < 16; i++){
@@ -9,3 +10,8 @@ for(let i=0; i < 16; i++){
     }
     container.appendChild(row);
 }
+
+//Hovering effect
+const divs = document.querySelectorAll("#container div div");
+divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
+divs.forEach(item => item.addEventListener("mouseout", () =>  item.style.backgroundColor = "white"));
