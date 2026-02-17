@@ -6,10 +6,42 @@ const PIXELS_OF_BORDER = 1;
 createGrid(INITIAL_SIZE_OF_GRID);
 
 //Hovering effect
-function giveHoveringEffect(){
+function giveHoveringEffect(flag){
     const divs = document.querySelectorAll("#grid div div");
-    divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
-    divs.forEach(item => item.addEventListener("mouseout", () =>  item.style.backgroundColor = "white"));
+    
+    //Flag 1 => Standard (yellow/white)
+    if(flag === 1){
+        divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
+    }
+    
+    //Flag 2 => random rgb + opacity
+    if (flag === 2){
+        divs.forEach(item => item.style.backgroundColor= "rgb(0 0 0 / 0)");
+        
+        divs.forEach(item => item.addEventListener("mouseover", () => {
+            let oldRGB = item.style.backgroundColor;
+            oldRGB = oldRGB.split(" ");
+            
+            const oldOpacity = Number(oldRGB[3].slice(0,oldRGB[3].length-1));
+            let newOpacity = oldOpacity;
+            if(newOpacity < 0.9){
+                newOpacity += 0.1;
+            }
+            
+            const red = Math.floor(255*Math.random());
+            const blue = Math.floor(255*Math.random());
+            const green = Math.floor(255*Math.random());
+
+            item.style.backgroundColor = `rgb(${red} ${green} ${blue} / ${newOpacity})`;
+        }));
+    }
+
+    divs.forEach(item => item.addEventListener("mouseout", () =>{
+        let oldRGB = item.style.backgroundColor;
+        oldRGB = oldRGB.split(" ");
+
+        item.style.backgroundColor = `rgb(0, 0, 0, ${oldRGB[3]}`;
+    }));
 }
 
 
@@ -42,7 +74,7 @@ function createGrid(num){
     grid.appendChild(row);
     }
 
-    giveHoveringEffect();
+    giveHoveringEffect(2);
 }
 
 //Event for the button to set a grid
