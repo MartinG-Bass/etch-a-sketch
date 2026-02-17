@@ -30,7 +30,7 @@ function createGrid(num){
     }
 
     //Create the new grid
-    const paddingGrid = (PIXELS_OF_GRID/num) - ((num + 2) * PIXELS_OF_BORDER);
+    const paddingGrid = (PIXELS_OF_GRID-PIXELS_OF_BORDER*(num+1))/(2*num);
 
     for(let i=0; i < num; i++){
     const row = document.createElement("div");
