@@ -1,10 +1,17 @@
+const PIXELS_OF_GRID = 960;
+const INITIAL_SIZE_OF_GRID = 16;
+const PIXELS_OF_BORDER = 1;
+
 //Initialize the 16x16 grid
-createGrid(16);
+createGrid(INITIAL_SIZE_OF_GRID);
 
 //Hovering effect
-const divs = document.querySelectorAll("#grid div div");
-divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
-divs.forEach(item => item.addEventListener("mouseout", () =>  item.style.backgroundColor = "white"));
+function giveHoveringEffect(){
+    const divs = document.querySelectorAll("#grid div div");
+    divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
+    divs.forEach(item => item.addEventListener("mouseout", () =>  item.style.backgroundColor = "white"));
+}
+
 
 //Function for creating the grid
 function createGrid(num){
@@ -22,20 +29,25 @@ function createGrid(num){
         grid.removeChild(grid.firstChild);
     }
 
+    //Create the new grid
+    const paddingGrid = (PIXELS_OF_GRID/num) - ((num + 2) * PIXELS_OF_BORDER);
 
     for(let i=0; i < num; i++){
     const row = document.createElement("div");
-    for(let j=0; j < num; j++){
-        const element = document.createElement("div");
-        row.appendChild(element);
-    }
+        for(let j=0; j < num; j++){
+            const element = document.createElement("div");
+            element.style.padding = `${paddingGrid}px`;
+            row.appendChild(element);
+        }
     grid.appendChild(row);
     }
+
+    giveHoveringEffect();
 }
 
 //Event for the button to set a grid
 const setGridBtn = document.getElementById("setGrid");
 setGridBtn.addEventListener("click", ()=>{
-    const gridSize = prompt("Select the grid size");
+    const gridSize = Number(prompt("Select the grid size"));
     createGrid(gridSize);
 })

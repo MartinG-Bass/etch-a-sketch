@@ -1,19 +1,18 @@
+#container{
+    width: 960px;
+    height: 960px;
+}
 #grid{
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    width: max-content;
-    height: max-content;
-    
+    width: 960px;
+    height: 960px;
 }
 
 #grid div{
     display: flex;
-    align-content: center;
-    align-items: center;
 }
 
 #grid div div{
-    padding: 10px;
     border: 1px, solid, black;
 }
