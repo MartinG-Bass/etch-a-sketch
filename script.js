@@ -5,7 +5,6 @@ for(let i=0; i < 16; i++){
     const row = document.createElement("div");
     for(let j=0; j < 16; j++){
         const element = document.createElement("div");
-        element.textContent = i;
         row.appendChild(element);
     }
     container.appendChild(row);
@@ -15,3 +14,5 @@ for(let i=0; i < 16; i++){
 const divs = document.querySelectorAll("#container div div");
 divs.forEach(item => item.addEventListener("mouseover", () =>  item.style.backgroundColor = "yellow"));
 divs.forEach(item => item.addEventListener("mouseout", () =>  item.style.backgroundColor = "white"));
+
+//Function for creating the grid
